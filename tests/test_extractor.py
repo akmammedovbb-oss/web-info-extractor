@@ -37,12 +37,12 @@ def test_parse_html_no_links():
 
 def test_parse_html_invalid_and_empty_href():
     html = (
-        '<html><body>'
+        "<html><body>"
         '<a href="">empty</a>'
         '<a href="mailto:a@b.com">mail</a>'
         '<a href="javascript:void(0)">js</a>'
         '<a href="https://ok.com">ok</a>'
-        '</body></html>'
+        "</body></html>"
     )
     title, links = parse_html(html, "https://example.com/")
     assert links == ["https://ok.com"]
@@ -52,8 +52,7 @@ def test_parse_html_invalid_and_empty_href():
 def test_extractor_success(mock_get):
     mock_resp = Mock()
     mock_resp.text = (
-        "<html><head><title>T</title></head>"
-        "<body><a href='/x'>x</a></body></html>"
+        "<html><head><title>T</title></head><body><a href='/x'>x</a></body></html>"
     )
     mock_resp.raise_for_status.return_value = None
     mock_get.return_value = mock_resp
